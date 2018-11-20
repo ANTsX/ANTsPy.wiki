@@ -1,1 +1,3 @@
 Welcome to the ANTsPy wiki!
+
+We provide brief guidance and examples as well as general user tips that are specific to ANTsPy.  Related documentation may be found in various pages associated [here](https://github.com/ANTsX/).
