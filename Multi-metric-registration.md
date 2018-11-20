@@ -5,6 +5,10 @@ at least roughly aligned.
 
 One may then use registration to optimize a multiple similarity metric objective function as in:
 
+https://doi.org/10.3389/fninf.2014.00044
+
+https://www.ncbi.nlm.nih.gov/pubmed/18995188
+
 First, import ants, read some images and create some features.
 ```
 import ants
