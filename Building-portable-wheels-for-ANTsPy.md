@@ -78,7 +78,7 @@ for PYBIN in /opt/_internal/cpython-3.7.6/bin/ /opt/_internal/cpython-3.8.2/bin/
   ${PYBIN}python setup.py install
   ${PYBIN}python setup.py sdist bdist_wheel
   auditwheel repair dist/*whl --plat $PLAT
-  twine upload wheelhouse/*
+  ${PYBIN}python -m twine upload wheelhouse/*
   cd ..
   let ct=$ct + 1
 done
