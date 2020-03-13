@@ -45,14 +45,17 @@ git clone https://github.com/ANTsX/ANTsPy.git
 ## build wheels for various platforms
 
 ```
+PLAT=manylinux1_x86_64
 ct=100
-for x in /opt/_internal/cpython-3.7.6/bin/python /opt/_internal/cpython-3.8.2/bin/python /opt/_internal/cpython-3.4.10/bin/python /opt/_internal/cpython-3.5.9/bin/python /opt/_internal/cpython-3.6.10/bin/python ; do
+for PYBIN in /opt/_internal/cpython-3.7.6/bin/ /opt/_internal/cpython-3.8.2/bin/ /opt/_internal/cpython-3.4.10/bin/ /opt/_internal/cpython-3.5.9/bin/ /opt/_internal/cpython-3.6.10/bin/ ; do
   mkdir build${ct}
   cd build${ct}
   git clone https://github.com/ANTsX/ANTsPy.git
   cd ANTsPy
-  $x setup.py install
-  $x 
+  ${PYBIN}python setup.py install
+  ${PYBIN}python setup.py sdist bdist_wheel
+  auditwheel repair dist/*whl --plat $PLAT
+  twine upload wheelhouse/*
   cd ..
   let ct=$ct + 1
 done
@@ -60,6 +63,8 @@ done
 
 
 advice from here https://github.com/pypa/python-manylinux-demo/blob/master/travis/build-wheels.sh
+
+and https://github.com/pypa/python-manylinux-demo/blob/master/.travis.yml
 
 ```
 #!/bin/bash
