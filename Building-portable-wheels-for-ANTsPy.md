@@ -81,7 +81,7 @@ for PYBIN in /opt/_internal/cpython-3.7.6/bin/ /opt/_internal/cpython-3.8.2/bin/
   auditwheel repair dist/*whl --plat $PLAT
   ${PYBIN}python -m twine upload wheelhouse/*
   cd ..
-  let ct=$ct + 1
+  let ct=$ct+1
 done
 ```
 
