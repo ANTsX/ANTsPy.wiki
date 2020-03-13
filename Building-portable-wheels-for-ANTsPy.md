@@ -1,3 +1,22 @@
+# OSX
+
+use `pyenv`
+
+https://www.chrisjmendez.com/2017/08/03/installing-multiple-versions-of-python-on-your-mac-using-homebrew/
+
+then it's straightforward to change python versions
+
+```
+eval "$(pyenv init -)"
+pyenv global 3.5.2
+pyenv local 3.5.2
+```
+
+then build the wheel as usual and upload.
+
+
+# LINUX
+
 ## Resources
 
 https://github.com/joerick/cibuildwheel
