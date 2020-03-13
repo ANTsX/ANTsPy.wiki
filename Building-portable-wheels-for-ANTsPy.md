@@ -70,6 +70,7 @@ export TWINE_USERNAME=__token__
 export TWINE_PASSWORD=pypi-FIXMEOTHERSTUFFHERE
 ct=100
 for PYBIN in /opt/_internal/cpython-3.7.6/bin/ /opt/_internal/cpython-3.8.2/bin/ /opt/_internal/cpython-3.4.10/bin/ /opt/_internal/cpython-3.5.9/bin/ /opt/_internal/cpython-3.6.10/bin/ ; do
+  ${PYBIN}python -m pip install --upgrade pip
   ${PYBIN}python -m pip install twine
   mkdir build${ct}
   cd build${ct}
