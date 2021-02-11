@@ -14,6 +14,21 @@ pyenv local 3.5.2
 
 then build the wheel as usual and upload.
 
+for example:
+
+```
+for py in 3.8.7 3.7.6 3.6.9; do
+  cd /tmp
+  mkdir ANTsPy$py
+  cd ANTsPy$py
+  git clone https://github.com/ANTsX/ANTsPy.git
+  cd ANTsPy
+  pyenv local  $py
+  python -m pip install --upgrade pip
+  python -m pip install wheel
+  python setup.py bdist_wheel
+done
+```
 
 # LINUX
 
@@ -45,9 +60,17 @@ use `docker ps` to find name of container
 
 use `docker cp ` to copy cmake to container
 
+```
+wget https://github.com/Kitware/CMake/archive/v3.10.3.zip
+docker cp  v3.10.3.zip 97075fc69b16:/
+```
+
 then follow https://cmake.org/install/ ie cd into cmake source directory and:
 
 ```
+unzip v3.10.3.zip
+cd CMake-3.10.3
+
  ./bootstrap
   make
   make install
@@ -64,23 +87,23 @@ git clone https://github.com/ANTsX/ANTsPy.git
 ## build wheels for various platforms
 
 ```
-PLAT=manylinux1_x86_64
 export TWINE_USERNAME=__token__
 # also export your unique API token
 export TWINE_PASSWORD=pypi-FIXMEOTHERSTUFFHERE
 ct=100
-for PYBIN in /opt/_internal/cpython-3.7.6/bin/ /opt/_internal/cpython-3.8.2/bin/ /opt/_internal/cpython-3.4.10/bin/ /opt/_internal/cpython-3.5.9/bin/ /opt/_internal/cpython-3.6.10/bin/ ; do
-  ${PYBIN}python -m pip install --upgrade pip
-  ${PYBIN}python -m pip install twine
+PLAT=manylinux1_x86_64
+for PYBIN in /opt/python/cp*/bin/python3 ; do
+  ${PYBIN} -m pip install --upgrade pip
+  ${PYBIN} -m pip install twine
   mkdir build${ct}
   cd build${ct}
   git clone https://github.com/ANTsX/ANTsPy.git
   cd ANTsPy
-  ${PYBIN}python setup.py install
-  ${PYBIN}python setup.py sdist bdist_wheel
+  ${PYBIN} setup.py install
+  ${PYBIN} setup.py sdist bdist_wheel
   auditwheel repair dist/*whl --plat $PLAT
-  ${PYBIN}python -m twine upload wheelhouse/*
-  cd ..
+#  ${PYBIN} -m twine upload wheelhouse/*
+  cd /
   let ct=$ct+1
 done
 ```
