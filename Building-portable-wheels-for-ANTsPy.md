@@ -86,6 +86,8 @@ git clone https://github.com/ANTsX/ANTsPy.git
 
 ## build wheels for various platforms
 
+see `cat ~/.pypirc `
+
 ```
 export TWINE_USERNAME=__token__
 # also export your unique API token
@@ -102,7 +104,7 @@ for PYBIN in /opt/python/cp*/bin/python3 ; do
   ${PYBIN} setup.py install
   ${PYBIN} setup.py sdist bdist_wheel
   auditwheel repair dist/*whl --plat $PLAT
-#  ${PYBIN} -m twine upload wheelhouse/*
+  ${PYBIN} -m twine upload wheelhouse/*
   cd /
   let ct=$ct+1
 done
