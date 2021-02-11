@@ -20,7 +20,7 @@ for example:
 myversions=`pyenv versions`
 myversions=3.9.1
 for py in $myversions; do
-  cd /tmp
+  cd ~/Downloads/temp
   mkdir ANTsPy$py
   cd ANTsPy$py
   git clone https://github.com/ANTsX/ANTsPy.git
@@ -92,6 +92,7 @@ git clone https://github.com/ANTsX/ANTsPy.git
 see `cat ~/.pypirc `
 
 ```
+yum install gcc libffi-devel python-devel openssl-devel
 export TWINE_USERNAME=__token__
 # also export your unique API token
 export TWINE_PASSWORD=pypi-FIXMEOTHERSTUFFHERE
@@ -99,7 +100,7 @@ ct=100
 PLAT=manylinux1_x86_64
 for PYBIN in /opt/python/cp*/bin/python3 ; do
   ${PYBIN} -m pip install --upgrade pip
-  ${PYBIN} -m pip install twine
+  ${PYBIN} -m pip install twine cryptography==2.9.1
   mkdir build${ct}
   cd build${ct}
   git clone https://github.com/ANTsX/ANTsPy.git
