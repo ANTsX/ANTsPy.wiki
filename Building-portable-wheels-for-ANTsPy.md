@@ -25,7 +25,7 @@ for py in 3.8.7 3.7.6 3.6.9; do
   cd ANTsPy
   pyenv local  $py
   python -m pip install --upgrade pip
-  python -m pip install wheel
+  python -m pip install wheel cmake
   python setup.py bdist_wheel
 done
 ```
