@@ -19,7 +19,7 @@ for example:
 ```
 myversions=`pyenv versions`
 myversions=3.9.1
-for py in myversions; do
+for py in $myversions; do
   cd /tmp
   mkdir ANTsPy$py
   cd ANTsPy$py
