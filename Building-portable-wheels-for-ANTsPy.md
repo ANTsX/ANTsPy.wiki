@@ -17,7 +17,9 @@ then build the wheel as usual and upload.
 for example:
 
 ```
-for py in 3.8.7 3.7.6 3.6.9; do
+myversions=`pyenv versions`
+myversions=3.9.1
+for py in myversions; do
   cd /tmp
   mkdir ANTsPy$py
   cd ANTsPy$py
@@ -27,6 +29,7 @@ for py in 3.8.7 3.7.6 3.6.9; do
   python -m pip install --upgrade pip
   python -m pip install wheel cmake
   python setup.py bdist_wheel
+  twine upload dist/*
 done
 ```
 
