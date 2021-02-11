@@ -26,9 +26,9 @@ for py in myversions; do
   git clone https://github.com/ANTsX/ANTsPy.git
   cd ANTsPy
   pyenv local  $py
-  python -m pip install --upgrade pip
-  python -m pip install wheel cmake
-  python setup.py bdist_wheel
+  python3 -m pip install --upgrade pip
+  python3 -m pip install wheel cmake
+  python3 setup.py bdist_wheel
   twine upload dist/*
 done
 ```
