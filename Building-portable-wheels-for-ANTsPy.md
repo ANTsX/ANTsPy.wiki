@@ -1,3 +1,5 @@
+**NOTE: remember to create the appropriate `git tag` when releasing.**
+
 # OSX
 
 use `pyenv`
