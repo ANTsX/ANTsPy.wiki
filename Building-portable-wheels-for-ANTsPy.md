@@ -22,7 +22,7 @@ for example:
 myversions=3.9.1
 myversions=`pyenv versions`
 for py in $myversions; do
-  rm -r -f ~/Downloads/temp # careful!!
+#  rm -r -f ~/Downloads/temp # careful!!
   mkdir ~/Downloads/temp
   cd ~/Downloads/temp
   mkdir ANTsPy$py
