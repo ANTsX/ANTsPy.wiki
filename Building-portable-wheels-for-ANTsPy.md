@@ -114,6 +114,7 @@ for PYBIN in /opt/python/cp*/bin/python3 ; do
   ${PYBIN} setup.py sdist bdist_wheel
   auditwheel repair dist/*whl --plat $PLAT
   ${PYBIN} -m twine upload wheelhouse/*
+  ${PYBIN} -m twine upload dist/*tar.gz
   cd /
   let ct=$ct+1
 done
