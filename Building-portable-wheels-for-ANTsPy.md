@@ -31,9 +31,10 @@ for py in $myversions; do
   cd ANTsPy
   pyenv local  $py
   python3 -m pip install --upgrade pip
+  python3 -m pip install twine
   python3 -m pip install wheel cmake twine
   python3 setup.py bdist_wheel
-  twine upload dist/*
+  python3 -m twine upload -u USERNAME -p PASSW dist/*
   cd
 done
 ```
