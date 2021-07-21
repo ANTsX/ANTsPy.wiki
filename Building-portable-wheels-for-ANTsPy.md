@@ -34,6 +34,7 @@ for py in $myversions; do
   python3 -m pip install wheel cmake twine
   python3 setup.py bdist_wheel
   twine upload dist/*
+  cd
 done
 ```
 
