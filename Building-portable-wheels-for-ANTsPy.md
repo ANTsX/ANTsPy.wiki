@@ -19,9 +19,11 @@ then build the wheel as usual and upload.
 for example:
 
 ```
-myversions=`pyenv versions`
 myversions=3.9.1
+myversions=`pyenv versions`
 for py in $myversions; do
+  rm -r -f ~/Downloads/temp # careful!!
+  mkdir ~/Downloads/temp
   cd ~/Downloads/temp
   mkdir ANTsPy$py
   cd ANTsPy$py
