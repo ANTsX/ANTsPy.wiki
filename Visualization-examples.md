@@ -1,4 +1,4 @@
-```
+```python
 import ants
 image = ants.image_read( ants.get_ants_data('ch2')  )
 mask = ants.get_mask(image)
