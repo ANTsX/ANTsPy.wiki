@@ -25,27 +25,23 @@ pyenv local 3.5.2
 
 then build the wheel as usual and upload.
 
-for example:
+for example run this script:
 
 ```
-myversions=3.9.1
-myversions=`pyenv versions | grep 3`
-for py in $myversions; do
-#  rm -r -f ~/Downloads/temp # careful!!
-  mkdir ~/Downloads/temp
-  cd ~/Downloads/temp
-  mkdir ANTsPy$py
-  cd ANTsPy$py
-  git clone https://github.com/ANTsX/ANTsPy.git
-  cd ANTsPy
-  pyenv local  $py
-  python3 -m pip install --upgrade pip
-  python3 -m pip install twine
-  python3 -m pip install wheel cmake twine
-  python3 setup.py bdist_wheel
-  python3 -m twine upload -u USERNAME -p PASSW dist/*
-  cd
-done
+#!/bin/bash
+py=$1
+pyenv virtualenv $py pyenv${py}
+source ~/.pyenv/versions/pyenv${py}/bin/activate
+python3 --version
+mkdir ANTsPy${py}
+cd ANTsPy${py}
+git clone https://github.com/ANTsX/ANTsPy.git
+cd ANTsPy
+python3 -m pip install --upgrade pip
+python3 -m pip install twine
+python3 -m pip install wheel cmake twine
+python3 setup.py bdist_wheel
+python3 -m twine upload -u USERNAME -p PASSWORD dist/*
 ```
 
 # LINUX
