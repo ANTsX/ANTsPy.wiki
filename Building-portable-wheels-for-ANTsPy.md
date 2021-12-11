@@ -108,7 +108,9 @@ see `cat ~/.pypirc `
 
 ```
 yum install gcc libffi-devel python-devel openssl-devel
+
 yum install libpng-devel
+
 export TWINE_USERNAME=__token__
 # also export your unique API token
 export TWINE_PASSWORD=pypi-FIXMEOTHERSTUFFHERE
