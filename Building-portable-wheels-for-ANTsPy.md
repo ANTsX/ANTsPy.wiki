@@ -6,6 +6,15 @@ use `pyenv`
 
 https://www.chrisjmendez.com/2017/08/03/installing-multiple-versions-of-python-on-your-mac-using-homebrew/
 
+
+install multiply python versions
+
+```
+for x in 3.6.12 3.7.12 3.8.12 3.9.8; do
+  pyenv install -v  $x 
+done
+```
+
 then it's straightforward to change python versions
 
 ```
@@ -20,7 +29,7 @@ for example:
 
 ```
 myversions=3.9.1
-myversions=`pyenv versions`
+myversions=`pyenv versions | grep 3`
 for py in $myversions; do
 #  rm -r -f ~/Downloads/temp # careful!!
   mkdir ~/Downloads/temp
