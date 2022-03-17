@@ -62,33 +62,12 @@ quay.io/pypa/manylinux1_x86_64
 
 ## run the docker image
 
-docker run -it --rm quay.io/pypa/manylinux1_x86_64 /bin/bash
-
-## install cmake
-
-need a version that works on old centos 5.11
-
-https://github.com/Kitware/CMake/releases?after=v3.11.0-rc4
+docker run -it --rm quay.io/pypa/manylinux_2_24_x86_64 /bin/bash
 
 use `docker ps` to find name of container
 
 use `docker cp ` to copy cmake to container
 
-```
-wget https://github.com/Kitware/CMake/archive/v3.10.3.zip
-docker cp  v3.10.3.zip 97075fc69b16:/
-```
-
-then follow https://cmake.org/install/ ie cd into cmake source directory and:
-
-```
-unzip v3.10.3.zip
-cd CMake-3.10.3
-
- ./bootstrap
-  make
-  make install
-```
 
 ## ANTsPy
 
