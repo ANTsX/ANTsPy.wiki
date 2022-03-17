@@ -38,7 +38,7 @@ cd ANTsPy${py}
 git clone https://github.com/ANTsX/ANTsPy.git
 cd ANTsPy
 python3 -m pip install --upgrade pip
-python3 -m pip install twine
+python3 -m pip install twine 
 python3 -m pip install wheel cmake twine
 python3 setup.py bdist_wheel
 python3 -m twine upload -u USERNAME -p PASSWORD dist/*
@@ -103,9 +103,7 @@ git clone https://github.com/ANTsX/ANTsPy.git
 see `cat ~/.pypirc `
 
 ```
-yum install gcc libffi-devel python-devel openssl-devel
-
-yum install libpng-devel
+yum install gcc libffi-devel python-devel openssl-devel libpng-devel
 
 export TWINE_USERNAME=__token__
 # also export your unique API token
@@ -114,7 +112,7 @@ ct=100
 PLAT=manylinux1_x86_64
 for PYBIN in /opt/python/cp*/bin/python3 ; do
   ${PYBIN} -m pip install --upgrade pip
-  ${PYBIN} -m pip install twine cryptography==2.9.1
+  ${PYBIN} -m pip install twine cryptography==2.9.1 cmake
   mkdir build${ct}
   cd build${ct}
   git clone https://github.com/ANTsX/ANTsPy.git
