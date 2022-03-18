@@ -176,6 +176,44 @@ for XX in 9 8 7 ; do
   let ct=$ct+1
 done
 
+```
 
 
+## CENTOS builds
+
+
+```bash
+export TWINE_USERNAME=FIXME
+export TWINE_PASSWORD=FIXME
+
+PLAT=manylinux2014_x86_64
+
+cd libpng
+./configure --enable-maintainer-mode
+make
+make install
+cd ..
+
+ct=101
+for XX in 6 9 8 7 ; do
+  cd /
+  PYBIN=`ls /opt/python/cp3${XX}-cp3${XX}*/bin/python3`
+  ${PYBIN} -m pip install --upgrade pip
+  ${PYBIN} -m pip install twine cryptography==2.9.1
+  ${PYBIN} -m pip install cmake  doctor-wheel
+  mkdir build${ct}
+  cd build${ct}
+  git clone https://github.com/ANTsX/ANTsPy.git
+  cd ANTsPy
+  ${PYBIN} setup.py install
+  find build/ -name "*.so"|xargs strip
+  ${PYBIN} setup.py sdist bdist_wheel
+  auditwheel repair dist/*whl --plat $PLAT
+  ${PYBIN} -m twine upload wheelhouse/*
+  if [[ $ct -eq 100 ]] ; then
+    ${PYBIN} -m twine upload dist/*tar.gz
+  fi
+  cd /
+  let ct=$ct+1
+done
 ```
