@@ -9,7 +9,7 @@ https://www.chrisjmendez.com/2017/08/03/installing-multiple-versions-of-python-o
 
 install multiply python versions
 
-```
+```bash
 for x in 3.6.12 3.7.12 3.8.12 3.9.8; do
   pyenv install -v  $x 
 done
@@ -17,7 +17,7 @@ done
 
 then it's straightforward to change python versions
 
-```
+```bash
 eval "$(pyenv init -)"
 pyenv global 3.5.2
 pyenv local 3.5.2
@@ -27,7 +27,7 @@ then build the wheel as usual and upload.
 
 for example run this script:
 
-```
+```bash
 #!/bin/bash
 py=$1
 pyenv virtualenv $py pyenv${py}
@@ -73,7 +73,7 @@ use `docker cp ` to copy cmake to container
 
 clone it 
 
-```
+```bash
 git clone https://github.com/ANTsX/ANTsPy.git
 ```
 
@@ -81,7 +81,7 @@ git clone https://github.com/ANTsX/ANTsPy.git
 
 see `cat ~/.pypirc `
 
-```
+```bash
 pyguys="/opt/python/cp310-cp310/bin/python3  /opt/python/cp37-cp37m/bin/python3  /opt/python/cp39-cp39/bin/python3
 /opt/python/cp36-cp36m/bin/python3   /opt/python/cp38-cp38/bin/python3"
 
@@ -127,6 +127,8 @@ and https://github.com/pypa/python-manylinux-demo/blob/master/.travis.yml
 
 
 ```bash
+export TWINE_USERNAME=FIXME
+export TWINE_PASSWORD=FIXME
 PLAT=manylinux_2_24_x86_64
 apt-get update
 apt-get upgrade -y
@@ -168,7 +170,6 @@ for XX in 9 8 7 ; do
   find build/ -name "*.so"|xargs strip
   ${PYBIN} setup.py sdist bdist_wheel
   auditwheel repair dist/*whl --plat $PLAT
-  /opt/_internal/cpython-3.${XX}*/bin/doctor-wheel wheelhouse/*whl
   ${PYBIN} -m twine upload wheelhouse/*
   ${PYBIN} -m twine upload dist/*tar.gz
   cd /
