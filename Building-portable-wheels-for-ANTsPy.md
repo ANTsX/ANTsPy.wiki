@@ -188,6 +188,7 @@ export TWINE_PASSWORD=FIXME
 
 PLAT=manylinux2014_x86_64
 
+git clone https://github.com/glennrp/libpng.git libpng
 cd libpng
 ./configure --enable-maintainer-mode
 make
