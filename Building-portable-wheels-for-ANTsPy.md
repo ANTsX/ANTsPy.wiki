@@ -121,3 +121,60 @@ done
 advice from here https://github.com/pypa/python-manylinux-demo/blob/master/travis/build-wheels.sh
 
 and https://github.com/pypa/python-manylinux-demo/blob/master/.travis.yml
+
+
+## use clang
+
+
+```bash
+PLAT=manylinux_2_24_x86_64
+apt-get update
+apt-get upgrade -y
+apt-get install wget
+
+apt-get update
+apt-get install -y software-properties-common
+apt-get install -y apt-transport-https
+
+wget -O - https://apt.llvm.org/llvm-snapshot.gpg.key | apt-key add -
+apt-add-repository "deb http://apt.llvm.org/stretch/ llvm-toolchain-stretch main"
+
+apt-get update
+apt-get upgrade -y
+apt-get install --allow-unauthenticated -y clang clang-format clang-tidy
+update-alternatives --install /usr/bin/cc cc /usr/bin/clang 90
+update-alternatives --install /usr/bin/c++ c++ /usr/bin/clang++ 90
+update-alternatives --install /usr/bin/cpp cpp /usr/bin/clang++ 90
+
+git clone https://github.com/glennrp/libpng.git libpng
+cd libpng
+./configure --enable-maintainer-mode 
+make 
+make install
+cd ..
+
+ct=100
+for XX in 9 8 7 ; do
+  cd /
+  PYBIN=`ls /opt/python/cp3${XX}-cp3${XX}*/bin/python3`
+  ${PYBIN} -m pip install --upgrade pip
+  ${PYBIN} -m pip install twine cryptography==2.9.1
+  ${PYBIN} -m pip install cmake  doctor-wheel
+  mkdir build${ct}
+  cd build${ct}
+  git clone https://github.com/ANTsX/ANTsPy.git
+  cd ANTsPy
+  ${PYBIN} setup.py install
+  find build/ -name "*.so"|xargs strip
+  ${PYBIN} setup.py sdist bdist_wheel
+  auditwheel repair dist/*whl --plat $PLAT
+  /opt/_internal/cpython-3.${XX}*/bin/doctor-wheel wheelhouse/*whl
+  ${PYBIN} -m twine upload wheelhouse/*
+  ${PYBIN} -m twine upload dist/*tar.gz
+  cd /
+  let ct=$ct+1
+done
+
+
+
+```
