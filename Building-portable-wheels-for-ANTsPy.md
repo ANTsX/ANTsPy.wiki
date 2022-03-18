@@ -106,6 +106,7 @@ for PYBIN in /opt/python/cp*/bin/python3 ; do
   git clone https://github.com/ANTsX/ANTsPy.git
   cd ANTsPy
   ${PYBIN} setup.py install
+  find build/ -name "*.so"|xargs strip
   ${PYBIN} setup.py sdist bdist_wheel doctor-wheel
   auditwheel repair dist/*whl --plat $PLAT
   /opt/_internal/cpython-3.${XX}*/bin/doctor-wheel wheelhouse/*whl
