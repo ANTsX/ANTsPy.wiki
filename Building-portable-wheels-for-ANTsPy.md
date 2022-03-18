@@ -82,13 +82,20 @@ git clone https://github.com/ANTsX/ANTsPy.git
 see `cat ~/.pypirc `
 
 ```
-yum install gcc libffi-devel python-devel openssl-devel libpng-devel
+pyguys="/opt/python/cp310-cp310/bin/python3  /opt/python/cp37-cp37m/bin/python3  /opt/python/cp39-cp39/bin/python3
+/opt/python/cp36-cp36m/bin/python3   /opt/python/cp38-cp38/bin/python3"
+
+git clone https://github.com/glennrp/libpng.git libpng
+cd libpng
+./configure --enable-maintainer-mode 
+make 
+make install
+cd ..
 
 export TWINE_USERNAME=__token__
 # also export your unique API token
 export TWINE_PASSWORD=pypi-FIXMEOTHERSTUFFHERE
 ct=100
-PLAT=manylinux1_x86_64
 for PYBIN in /opt/python/cp*/bin/python3 ; do
   ${PYBIN} -m pip install --upgrade pip
   ${PYBIN} -m pip install twine cryptography==2.9.1 cmake
