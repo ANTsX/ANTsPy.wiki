@@ -92,6 +92,8 @@ make
 make install
 cd ..
 
+PLAT=manylinux_2_24_x86_64
+
 export TWINE_USERNAME=__token__
 # also export your unique API token
 export TWINE_PASSWORD=pypi-FIXMEOTHERSTUFFHERE
