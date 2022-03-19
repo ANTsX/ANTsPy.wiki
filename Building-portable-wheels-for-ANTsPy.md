@@ -206,7 +206,7 @@ for XX in 6 9 8 7 ; do
   cd build${ct}
   git clone https://github.com/ANTsX/ANTsPy.git
   cd ANTsPy
-  ${PYBIN} setup.py install
+  ${PYBIN} -m pip install .
   find build/ -name "*.so"|xargs strip
   ${PYBIN} setup.py sdist bdist_wheel
   auditwheel repair dist/*whl --plat $PLAT
