@@ -266,3 +266,43 @@ for XX in 9 8 7 6 ; do
   let ct=$ct+1
 done
 ```
+
+
+## ubuntu manylinux (supposed to be futureproof)
+
+```
+#
+# manylinux_2_24_x86_64
+# docker run -it --rm quay.io/pypa/manylinux_2_24_x86_64 /bin/bash
+#
+git clone https://github.com/glennrp/libpng.git libpng
+cd libpng
+./configure --enable-maintainer-mode
+make
+make install
+cd ..
+
+ct=100
+for XX in  9 8 7 6 ; do
+  cd /
+  PYBIN=`ls /opt/python/cp3${XX}-cp3${XX}*/bin/python3`
+  ${PYBIN} -m pip install --upgrade pip
+  ${PYBIN} -m pip install twine cryptography==2.9.1
+  ${PYBIN} -m pip install cmake  doctor-wheel
+  ${PYBIN} -m pip install scipy numpy
+  mkdir build${ct}
+  cd build${ct}
+  git clone https://github.com/ANTsX/ANTsPy.git
+  cd ANTsPy
+  ${PYBIN} -m pip install .
+  find build/ -name "*.so"|xargs strip
+  ${PYBIN} setup.py sdist bdist_wheel
+  auditwheel repair dist/*whl
+  ${PYBIN} -m twine upload wheelhouse/*
+  if [[ $ct -eq 100 ]] ; then
+    ${PYBIN} -m twine upload dist/*tar.gz
+  fi
+  cd /
+  let ct=$ct+1
+done
+```
