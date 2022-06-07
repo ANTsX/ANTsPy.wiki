@@ -242,7 +242,7 @@ make
 make install
 cd ..
 
-yum install libffi-devel
+yum -y install libffi-devel
 
 ct=100
 for XX in 9 8 7 6 ; do
