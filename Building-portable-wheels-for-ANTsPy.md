@@ -270,7 +270,7 @@ done
 
 ## ubuntu manylinux (supposed to be futureproof)
 
-```
+```sh
 #
 # manylinux_2_24_x86_64
 # docker run -it --rm quay.io/pypa/manylinux_2_24_x86_64 /bin/bash
