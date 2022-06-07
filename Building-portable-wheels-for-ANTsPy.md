@@ -64,6 +64,10 @@ quay.io/pypa/manylinux1_x86_64
 
 docker run -it --rm quay.io/pypa/manylinux_2_24_x86_64 /bin/bash
 
+or
+
+docker run -it --rm quay.io/pypa/manylinux1_x86_64 /bin/bash
+
 use `docker ps` to find name of container
 
 use `docker cp ` to copy cmake to container
