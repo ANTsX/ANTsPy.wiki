@@ -3,7 +3,7 @@
 * segment the tensor image using the priors from the kmeans a multivariate distance measurement
 
 
-```
+```python
 import ants
 import numpy as np
 tt=ants.image_read("../PPMI_template0_tensor.nii.gz").split_channels()
