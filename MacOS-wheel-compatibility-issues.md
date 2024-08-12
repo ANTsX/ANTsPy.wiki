@@ -17,3 +17,5 @@ Another option is to use the environment variable `SYSTEM_VERSION_COMPAT` to dis
 ```
 SYSTEM_VERSION_COMPAT=0 pip install antspyx-0.5.3-cp311-cp311-macosx_12_0_x86_64.whl
 ``` 
+
+Alternatively, if installation time is not an issue, one can simply let pip build the wheel from source.
