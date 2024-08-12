@@ -1,5 +1,28 @@
 **NOTE: remember to create the appropriate `git tag` when releasing.**
 
+
+# Current system (updated 2024-08-12)
+
+## Github actions
+
+GHA builds wheels on release creation for Mac, Linux, and Windows. These are automatically pushed to PyPI.
+
+For Mac, the PyPI builds are targeted for the runner host OS. This is required because the build needs libpng, installed via Homebrew (PRs welcome to work around this limitation). So wheels will have tags like `macosx_12_0_x86_64` or `macosx_14_0_arm64`. However, some Mac python installations do not include the current OS in the compatible tags list, so pip will not install the `macosx_12_0_x86_64` wheel even for a user running Mac OS 12+. [More info and workarounds here](https://github.com/ANTsX/ANTsPy/wiki/MacOS-wheel-compatibility-issues).
+
+For user convenience, I (PAC) have been able to build compatible wheels using a miniconda python installation on my Mac:
+```
+# activate conda environment for antspy. This example using python 3.11
+export MACOSX_DEPLOYMENT_TARGET=10.14
+python -m build --wheel
+twine upload dist/antspyx-0.5.3-cp311-cp311-macosx_10_14_x86_64.whl -u __token__ -p ${ANTSPYX_PYPI_API_TOKEN}
+```
+
+`MACOSX_DEPLOYMENT_TARGET` is set to 10.14 because this is the earliest version that includes full C++17 support. For ARM64, I assume one would need MACOSX_DEPLOYMENT_TARGET=11.0 because 11 is the earliest version shipped with M1 Macs.
+
+I would much appreciate a PR that let us set `MACOSX_DEPLOYMENT_TARGET=10.14` for Intel and `MACOSX_DEPLOYMENT_TARGET=11.0` for arm64 Macs in the Github Actions wheel build.
+
+# Older build instructions
+
 # OSX
 
 use `pyenv`
