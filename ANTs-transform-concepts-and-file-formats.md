@@ -1,6 +1,6 @@
 # Transform concepts
 
-ANTs is based on ITK, [SimpleITK Fundamental Concepts](https://simpleitk.readthedocs.io/en/release/fundamentalConcepts.html) is a good introduction to this topic. The [slicer primer on coordinate systems](https://slicer.readthedocs.io/en/latest/user_guide/coordinate_systems.html) is also very useful. ITK and ANTs use LPS coordinates, as explained there. These are the "physical coordinates" as defined by ITK / ANTs.
+ANTs is based on ITK, [SimpleITK Fundamental Concepts](https://simpleitk.readthedocs.io/en/release/fundamentalConcepts.html) is a good introduction to this topic. The [slicer primer on coordinate systems](https://slicer.readthedocs.io/en/latest/user_guide/coordinate_systems.html) is also very useful. ITK and ANTs use LPS coordinates, as explained there. These are the "physical coordinates" as defined by ITK / ANTs. The units of ITK coordinates are millimeters.
 
 
 ## ANTs registration transforms
@@ -114,9 +114,34 @@ array([ 9.44866776e-01, -2.07925290e-02,  2.00100522e-02,  1.00835252e+00,
 array([125.26158142, 129.11642456])
 ```
 
-You can see that the `parameters` array are the parameters of the 2x2 transformation matrix, in row-major order. The last two parameters are the translation. For a 3D transform, there would be 12 parameters, for a 3x3 matrix and a 3D translation.
+The `parameters` array contains the parameters of the 2x2 transformation matrix, in row-major order. The last two parameters are the translation. For a 3D transform, there would be 12 parameters, for a 3x3 matrix and a 3D translation.
 
 The fixed parameters describe the center of rotation. See [Transforms](https://simpleitk.readthedocs.io/en/release/fundamentalConcepts.html#transforms) at the SimpleITK Fundamental Concepts page for more explanation.
 
 
 ### Displacement fields
+
+The displacement field is stored as a 5D NIFTI image. Use `PrintHeader` on the command line to view the header details.
+
+For 2D registration, you should see something like
+
+```
+    dim[0] = 5
+    dim[1] = 60
+    dim[2] = 60
+    dim[3] = 1
+    dim[4] = 1
+    dim[5] = 2
+    dim[6] = 1
+    dim[7] = 1
+```
+
+where `dim[0] = 5`, `dim[1]` and `dim[2]` are the dimensions of the fixed image, and `dim[5] = 2`. The (x,y) coordinates of the warp vector are stored in the 5th dimension. For 3D warps, `dim[2] >= 1` and `dim[5] = 3`.
+
+The image should have a NIFTI intent code for a vector image
+
+```
+    intent_code = 1007
+```
+
+Warps must be 5D, never 4D (such an image would be interpreted as a time series). It is possible to have 4D warps, where `dim[5] = 4`, and the last element of the displacement vector is a displacement in seconds. But this is an advanced use case, most registrations are in the 2D or 3D spatial domain.
