@@ -1,6 +1,4 @@
-ANTs is based on ITK, so it is worthwhile reading the [SimpleITK Fundamental Concepts](https://simpleitk.readthedocs.io/en/release/fundamentalConcepts.html) page to become familiar with the representation of images and transforms.
-
-The [slicer primer on coordinate systems](https://slicer.readthedocs.io/en/latest/user_guide/coordinate_systems.html) is also very useful. ITK and ANTs use LPS coordinates, as explained there. These are the "physical coordinates" as defined by ITK / ANTs.
+ANTs is based on ITK, [SimpleITK Fundamental Concepts](https://simpleitk.readthedocs.io/en/release/fundamentalConcepts.html) is a good introduction to this topic. The [slicer primer on coordinate systems](https://slicer.readthedocs.io/en/latest/user_guide/coordinate_systems.html) is also very useful. ITK and ANTs use LPS coordinates, as explained there. These are the "physical coordinates" as defined by ITK / ANTs.
 
 
 ## ANTs registration transforms
