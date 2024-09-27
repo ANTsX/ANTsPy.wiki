@@ -1,3 +1,5 @@
+# Transform concepts
+
 ANTs is based on ITK, [SimpleITK Fundamental Concepts](https://simpleitk.readthedocs.io/en/release/fundamentalConcepts.html) is a good introduction to this topic. The [slicer primer on coordinate systems](https://slicer.readthedocs.io/en/latest/user_guide/coordinate_systems.html) is also very useful. ITK and ANTs use LPS coordinates, as explained there. These are the "physical coordinates" as defined by ITK / ANTs.
 
 
@@ -27,6 +29,9 @@ The forward displacement field is defined by the domain of the fixed image. It h
 
 The inverse displacement field is **also in the domain of the fixed image**. It has the same voxel grid, spacing, and orientation as the forward warps - but the displacement vectors in each voxel transform points towards the fixed space, **after** applying the inverse affine.
 
+When applying the transforms, the order matters: for forward transforms, the warp field comes first, and for inverse transforms the inverted affine comes first. 
+
+
 ## Example
 
 ```python
@@ -41,8 +46,13 @@ mi = ants.resample_image(mi, (60,60), 1, 0)
 
 mytx = ants.registration(fixed=fi, moving=mi, type_of_transform = 'SyN' )
 
-shutil.copyfile(mytx['fwdtransforms'][1], 'movingToFixed0GenericAffine.mat')
 shutil.copyfile(mytx['fwdtransforms'][0], 'movingToFixed1Warp.nii.gz')
+shutil.copyfile(mytx['fwdtransforms'][1], 'movingToFixed0GenericAffine.mat')
+
+# Note invtransforms in opposite order
+shutil.copyfile(mytx['invtransforms'][0], 'fixedtoMoving0GenericAffine.mat')
+shutil.copyfile(mytx['invtransforms'][1], 'fixedtoMoving1Warp.nii.gz')
+
 ```
 
 ## Applying the transforms
@@ -52,4 +62,61 @@ mi_deformed = ants.apply_transforms(fixed=fi,
                                     moving=mi,
                                     transformlist=mytx['fwdtransforms'],
                                     whichtoinvert=[False, False])
+
+fi_deformed = ants.apply_transforms(fixed=mi,
+                                    moving=fi,
+                                    transformlist=mytx['invtransforms'],
+                                    whichtoinvert=[True, False])
 ```
+
+The `whichtoinvert` list tells apply_transforms which (if any) elements in `transformlist` are affine transforms to invert.
+
+
+# Transform file formats
+
+## Affine transforms
+
+We can examine the parameters of an affine transform with ANTs or ANTsPy. In ANTs:
+
+```Shell
+% antsTransformInfo movingToFixed0GenericAffine.mat
+Transform file: movingToFixed0GenericAffine.mat
+Number of transforms = 1
+AffineTransform (0x7fbc8d2271c0)
+  RTTI typeinfo:   itk::AffineTransform<double, 2u>
+  Reference Count: 2
+  Modified Time: 469
+  Debug: Off
+  Object Name: 
+  Observers: 
+    none
+  Matrix: 
+    0.944867 -0.0207925 
+    0.0200101 1.00835 
+  Offset: [-18.0306, 11.094]
+  Center: [125.262, 129.116]
+  Translation: [-27.6213, 14.6789]
+  Inverse: 
+    1.05789 0.021814 
+    -0.0209931 0.991284 
+  Singular: 0
+Determinant: 0.953175
+```
+
+In ANTsPy
+
+```python
+>>> fwd_aff = ants.read_transform('movingToFixed0GenericAffine.mat')
+>>> fwd_aff.parameters
+array([ 9.44866776e-01, -2.07925290e-02,  2.00100522e-02,  1.00835252e+00,
+       -2.76213417e+01,  1.46789398e+01])
+>>> fwd_aff.fixed_parameters
+array([125.26158142, 129.11642456])
+```
+
+You can see that the `parameters` array are the parameters of the 2x2 transformation matrix, in row-major order. The last two parameters are the translation. For a 3D transform, there would be 12 parameters, for a 3x3 matrix and a 3D translation.
+
+The fixed parameters describe the center of rotation. See [Transforms](https://simpleitk.readthedocs.io/en/release/fundamentalConcepts.html#transforms) at the SimpleITK Fundamental Concepts page for more explanation.
+
+
+### Displacement fields
