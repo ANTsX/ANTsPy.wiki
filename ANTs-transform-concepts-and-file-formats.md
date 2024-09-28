@@ -20,7 +20,7 @@ The forward transforms are used to move a **point** in physical space within the
 
 When resampling the moving image into the fixed space, we start with the grid of points we want to output (the center of every voxel in the fixed space), then warp this point into the moving space to find our sample value.
 
-The inverse transforms move points from moving to fixed space. 
+The inverse transforms move points from moving to fixed space. For more on this topic and examples in the command line ANTs, see [this wiki page](https://github.com/ANTsX/ANTs/wiki/Forward-and-inverse-warps-for-warping-images,-pointsets-and-Jacobians).
 
 
 ## Displacement field images
