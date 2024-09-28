@@ -116,7 +116,31 @@ array([125.26158142, 129.11642456])
 
 The `parameters` array contains the parameters of the 2x2 transformation matrix, in row-major order. The last two parameters are the translation. For a 3D transform, there would be 12 parameters, for a 3x3 matrix and a 3D translation.
 
-The fixed parameters describe the center of rotation. See [Transforms](https://simpleitk.readthedocs.io/en/release/fundamentalConcepts.html#transforms) at the SimpleITK Fundamental Concepts page for more explanation.
+The fixed parameters describe the center of rotation. 
+
+
+## Alternative representation of the affine transform
+
+The parameters in the transform above describe a 2x2 matrix A, a 1x2 translation t, and 1x2 center c. We can represent the transform with a single matrix in homogenous coordinates:
+
+$$
+A_h = \begin{pmatrix}
+A & t + c - A(c) \\
+0 & 1 
+\end{pmatrix}
+$$
+
+The right column contains the "offset" $`w = (t + c - Ac)`$, so the full matrix is
+
+$$
+A_h = \begin{pmatrix}
+A_{11} & A_{12} & w_1 \\
+A_{21} & A_{22} & w_2 \\
+0 & 0 & 1
+\end{pmatrix}
+$$
+
+The transform of a 2D point x is then $`A_h(p)`$, where p is $`(x_1, x_2, 1)`$.
 
 
 ### Displacement fields
