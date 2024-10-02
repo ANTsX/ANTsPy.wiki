@@ -169,3 +169,71 @@ The image should have a NIFTI intent code for a vector image
 ```
 
 Warps must be 5D, never 4D (such an image would be interpreted as a time series). It is possible to have 4D warps, where `dim[5] = 4`, and the last element of the displacement vector is a displacement in seconds. But this is an advanced use case, most registrations are in the 2D or 3D spatial domain.
+
+
+## Affine transform in Matlab
+
+A 3D example
+
+```matlab
+>> t = open('transform0GenericAffine.mat')
+
+t = 
+
+  struct with fields:
+
+    AffineTransform_double_3_3: [12x1 double]
+                         fixed: [3x1 double]
+
+>> t.AffineTransform_double_3_3
+
+ans =
+
+    0.9959
+    0.0352
+   -0.0834
+    0.0156
+    0.8404
+    0.5417
+    0.0892
+   -0.5408
+    0.8364
+   -1.1429
+  -12.0815
+   -8.7514
+
+>> t.fixed
+
+ans =
+
+     0
+    18
+    18
+```
+
+The field `AffineTransform_double_3_3` contains the 9 elements of the 3x3 matrix in row-major order, followed by the three translation parameters. The field `fixed` contains the center of rotation.
+
+```bash
+$ antsTransformInfo transform0GenericAffine.mat
+Transform file: transform0GenericAffine.mat
+AffineTransform (0x175d8c0)
+  RTTI typeinfo:   itk::AffineTransform<double, 3u>
+  Reference Count: 3
+  Modified Time: 512
+  Debug: Off
+  Object Name: 
+  Observers: 
+    none
+  Matrix: 
+    0.995892 0.0352335 -0.0834134 
+    0.0156409 0.84041 0.541725 
+    0.0891883 -0.540805 0.836406 
+  Offset: [-0.275673, -18.9599, 3.92781]
+  Center: [0, 18, 18]
+  Translation: [-1.14291, -12.0815, -8.75136]
+  Inverse: 
+    0.995892 0.0156409 0.0891883 
+    0.0352335 0.84041 -0.540805 
+    -0.0834134 0.541725 0.836406 
+  Singular: 0
+```
