@@ -3,6 +3,13 @@
 
 # Current system (updated 2024-08-12)
 
+## Release checklist
+
+* Tag vA.B.C on master
+* Update version in `pyproject.toml` and push
+* Create release from tag on Github
+* Add extra wheels on pypi as needed
+
 ## Github actions
 
 GHA builds wheels on release creation for Mac, Linux, and Windows. These are automatically pushed to PyPI.
