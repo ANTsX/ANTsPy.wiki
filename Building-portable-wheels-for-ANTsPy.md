@@ -5,8 +5,8 @@
 
 ## Release checklist
 
-* Tag vA.B.C on master
 * Update version in `pyproject.toml` and `ants/__init__.py` and push
+* Tag vA.B.C on master
 * Create release from tag on Github
 * Add extra wheels on pypi as needed
 
