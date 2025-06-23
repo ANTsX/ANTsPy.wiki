@@ -5,10 +5,11 @@
 
 ## Release checklist
 
-* Update version in `pyproject.toml` and `ants/__init__.py` and push
+* Check version in `pyproject.toml` and `ants/__init__.py`. Update if not doing patch release.
 * Tag vA.B.C on master
 * Create release from tag on Github
 * Add extra wheels on pypi as needed
+* Increment version in `pyproject.toml` and `ants/__init__.py` to next patch release and push.
 
 ## Github actions
 
