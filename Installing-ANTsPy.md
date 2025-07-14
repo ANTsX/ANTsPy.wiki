@@ -4,6 +4,8 @@ Most users will install ANTsPy using binaries from PyPI, via `pip install`. It i
 
 Windows users will need a compatible [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022) installation.
 
+Users in a shared computing environment, or who want to limit resource use, should set the environment variable `ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS`. This must be set before importing ants.
+
 
 ## Release binaries
 
@@ -43,7 +45,7 @@ You must have the appropriate development tools installed for this to work.
 
 ### pip not installing the binary
 
-Some Mac OS Python installations have compatibility issues with the pre-compiled binaries. This means pip will not install binaries targeted for the current Mac OS version, and will instead try to compile from source. The compatibility checks can be disabled by setting the environment variable SYSTEM_VERSION_COMPAT=0. More details on the [wiki](https://github.com/ANTsX/ANTsPy/wiki/MacOS-wheel-compatibility-issues).
+Some Mac OS Python installations have compatibility issues with the pre-compiled binaries. This means pip will not install binaries targeted for the current Mac OS version, and will instead try to compile from source. The compatibility checks can be disabled by setting the environment variable SYSTEM_VERSION_COMPAT=0. More details [here](https://github.com/ANTsX/ANTsPy/wiki/MacOS-wheel-compatibility-issues).
 
 
 ### ABI incompatibility
