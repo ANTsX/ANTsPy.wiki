@@ -22,7 +22,7 @@ When resampling the moving image into the fixed space, we start with the grid of
 
 The inverse transforms move points from moving to fixed space, and are thus used to resample the fixed image into the moving space. 
 
-**When applying transforms to point data, the transforms to use are the opposite of those used to resample images**. To move points from fixed to moving space, use the **forward** transforms.
+**_When applying transforms to point data, the transforms to use are the opposite of those used to resample images_**. To move points from fixed to moving space, use the **forward** transforms.
 
 For more on this topic and examples in the command line ANTs, see [this wiki page](https://github.com/ANTsX/ANTs/wiki/Forward-and-inverse-warps-for-warping-images,-pointsets-and-Jacobians).
 
