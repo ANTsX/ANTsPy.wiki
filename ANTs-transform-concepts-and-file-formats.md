@@ -75,6 +75,8 @@ fi_deformed = ants.apply_transforms(fixed=mi,
 
 The `whichtoinvert` list tells apply_transforms which (if any) elements in `transformlist` are affine transforms to invert.
 
+As explained above, the correct transform to apply to point set data is the **opposite** of that for image data.
+
 
 # Transform file formats
 
